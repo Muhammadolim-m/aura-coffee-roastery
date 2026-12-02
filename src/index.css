@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* Kofeynya uchun maxsus estetika va animatsiyalar */
+:root {
+  --primary-coffee: #120c08;
+  --secondary-coffee: #1b120c;
+  --accent-amber: #d97706;
+  --accent-gold: #c88a4b;
+  --accent-light: #fef3c7;
+  --cream-foam: #fbf8f3;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #0e0906;
+  color: #e5e5e5;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Maxsus qahva tusli scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120c08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a2417;
+  border-radius: 9999px;
+  border: 2px solid #120c08;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c88a4b;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(20, 15, 12, 0.4);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(200, 138, 75, 0.4);
+  border-radius: 4px;
+}
+
+/* Bug' (Steam) animatsiyasi */
+.steam-container {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.steam-particle {
+  width: 8px;
+  height: 40px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.25), transparent);
+  border-radius: 50%;
+  filter: blur(4px);
+  animation: steamRise 3s infinite ease-in-out;
+}
+
+.steam-particle:nth-child(2) {
+  animation-delay: 0.8s;
+  height: 50px;
+  width: 10px;
+}
+
+.steam-particle:nth-child(3) {
+  animation-delay: 1.5s;
+  height: 35px;
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-25px) scaleX(1.4) scaleY(1.3);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-50px) scaleX(2) scaleY(1.6);
+    opacity: 0;
+  }
+}
+
+/* Virtual Finjon (Coffee Cup Builder) tuzilishi */
+.coffee-cup-glass {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top: none;
+  border-radius: 0 0 45px 45px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.cup-layer {
+  width: 100%;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.cup-layer-foam {
+  background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%);
+  border-radius: 12px 12px 0 0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Muz bo'laklari */
+.cup-ice-cube {
+  width: 26px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.4);
+  transform: rotate(15deg);
+  animation: iceFloat 4s ease-in-out infinite alternate;
+}
+
+@keyframes iceFloat {
+  0% { transform: translateY(0px) rotate(10deg); }
+  100% { transform: translateY(-6px) rotate(22deg); }
+}
+
+/* Card hover glow */
+.product-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Subtle coffee bean float effect in background */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(6deg); }
+}
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+/* Chek / Receipt modal styling */
+.receipt-paper {
+  background: #fbf8f3;
+  color: #1a1512;
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+.receipt-paper::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: radial-gradient(circle, transparent, transparent 50%, #fbf8f3 50%, #fbf8f3 100%);
+  background-size: 14px 14px;
+}
